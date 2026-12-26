@@ -5,6 +5,9 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, GroupKFold, cross_val_score
 
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
 engine = create_engine("postgresql+psycopg2://ml:ml_pass@localhost:5432/mlproject")
 df = pd.read_sql("""
     SELECT movie_id, review_text, is_spoiler::int AS y
@@ -23,3 +26,13 @@ r = cross_val_score(pipe, df.review_text, df.y, cv=random_cv, scoring="roc_auc")
 g = cross_val_score(pipe, df.review_text, df.y, groups=df.movie_id, cv=group_cv, scoring="roc_auc")
 print("random split AUC:", r.mean().round(4), r.round(4))
 print("group  split AUC:", g.mean().round(4), g.round(4))
+
+
+
+
+X_len = np.log1p(df.review_text.str.len().to_frame("len"))
+auc_len = cross_val_score(
+    LogisticRegression(), X_len, df.y,
+    groups=df.movie_id, cv=GroupKFold(n_splits=3), scoring="roc_auc"
+)
+print("length-only AUC:", auc_len.mean().round(4), auc_len.round(4))

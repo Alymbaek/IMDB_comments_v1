@@ -32,4 +32,17 @@ effect with a transformer model.
 **Limitations:** experiment used `reviews`, not `reviews_clean`; one random seed;
 only 3 folds.
 
-**Next:** length-only baseline, then fine-tuning a multilingual model.
+**Next:** length-only baseline, then fine-tuning a multilingual model. <- I've done 
+
+| Run | Split / model | Mean AUC | Per fold |
+|---|---|---|---|
+| 1 | Random, TF-IDF + LR | 0.7628 | 0.7667 / 0.7624 / 0.7593 |
+| 1 | Grouped by movie, TF-IDF + LR | 0.7573 | 0.7536 / 0.7545 / 0.7637 |
+| 2 (new sample) | Random, TF-IDF + LR | 0.7601 | 0.7574 / 0.7609 / 0.7622 |
+| 2 (new sample) | Grouped by movie, TF-IDF + LR | 0.7563 | 0.7544 / 0.7585 / 0.7560 |
+| 2 | Length-only (log chars), grouped | 0.6660 | 0.6646 / 0.6679 / 0.6654 |
+
+**Reading:** random split is slightly higher in both runs (by 0.0055 and 0.0038), so a small
+leakage effect through movies is possible but not conclusive; fold ranges overlap.
+Run-to-run variation from the random sample is about 0.001-0.003.
+Words add about +0.09 AUC over a length-only baseline (0.666).
