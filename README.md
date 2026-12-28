@@ -46,3 +46,15 @@ only 3 folds.
 leakage effect through movies is possible but not conclusive; fold ranges overlap.
 Run-to-run variation from the random sample is about 0.001-0.003.
 Words add about +0.09 AUC over a length-only baseline (0.666).
+
+## Day - 3:  Reviewing 
+
+| 3 (new sample) | Random, TF-IDF + LR | 0.7610 | 0.7622 / 0.7610 / 0.7599 |
+| 3 (new sample) | Grouped by movie, TF-IDF + LR | 0.7548 | 0.7509 / 0.7574 / 0.7561 |
+| 3 | Length-only (log chars), grouped | 0.6678 | 0.6649 / 0.6675 / 0.6710 |
+
+**Reading:** random split is higher in all 3 runs (gap 0.0055, 0.0038, 0.0062, mean ~0.005),
+so a small but consistent leakage effect through movies is likely. Runs share the same
+source data, so this is not a formal significance test.
+Applying log1p to the length feature does not change AUC (raw and log1p give identical
+AUC), because AUC depends only on ranking and log is monotonic.

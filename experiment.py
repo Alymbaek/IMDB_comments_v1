@@ -7,6 +7,8 @@ from sklearn.model_selection import StratifiedKFold, GroupKFold, cross_val_score
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+
 
 engine = create_engine("postgresql+psycopg2://ml:ml_pass@localhost:5432/mlproject")
 df = pd.read_sql("""
@@ -36,3 +38,9 @@ auc_len = cross_val_score(
     groups=df.movie_id, cv=GroupKFold(n_splits=3), scoring="roc_auc"
 )
 print("length-only AUC:", auc_len.mean().round(4), auc_len.round(4))
+
+
+L = df.review_text.str.len()
+print("raw length AUC:  ", roc_auc_score(df.y, L))
+print("log1p length AUC:", roc_auc_score(df.y, np.log1p(L)))
+
